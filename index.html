@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050509">
+<title>Love Animation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #050509;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: white;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at center, #17121d 0%, #09080e 48%, #030305 100%);
+}
+
+/* Фоновое свечение */
+
+.glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: #a52c66;
+    filter: blur(150px);
+    opacity: .18;
+    animation: glowMove 12s ease-in-out infinite;
+}
+
+@keyframes glowMove {
+    0%, 100% { transform: scale(.8); opacity: .12; }
+    50% { transform: scale(1.2); opacity: .25; }
+}
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.particles span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ff9bc8;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 12px #ff70b4;
+    animation: particle 5s ease-in-out infinite;
+}
+
+.particles span:nth-child(1) { left: 15%; top: 25%; animation-delay: .2s; }
+.particles span:nth-child(2) { left: 80%; top: 20%; animation-delay: 1s; }
+.particles span:nth-child(3) { left: 25%; top: 75%; animation-delay: 2s; }
+.particles span:nth-child(4) { left: 75%; top: 70%; animation-delay: 1.5s; }
+.particles span:nth-child(5) { left: 50%; top: 15%; animation-delay: 2.5s; }
+.particles span:nth-child(6) { left: 90%; top: 50%; animation-delay: 3s; }
+
+@keyframes particle {
+    0%, 100% { opacity: 0; transform: translateY(15px); }
+    50% { opacity: .8; transform: translateY(-20px); }
+}
+
+/* Кошелёк */
+
+.wallet {
+    position: absolute;
+    width: min(330px, 82vw);
+    height: 205px;
+    padding: 25px;
+    border-radius: 23px;
+    background: linear-gradient(135deg, #25232d, #101016 65%, #30202d);
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 25px 80px rgba(0,0,0,.65),
+                0 0 45px rgba(211,74,143,.13);
+    opacity: 0;
+    transform: translate(-130vw, 70px) rotate(-15deg) scale(.7);
+    animation: walletMove 12s ease-in-out infinite;
+    z-index: 5;
+}
+
+.wallet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.1), transparent);
+    pointer-events: none;
+}
+
+.wallet-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wallet-name {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.wallet-chip {
+    width: 34px;
+    height: 25px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #d8c5a0, #806e55);
+}
+
+.wallet-label {
+    margin-top: 45px;
+    color: #a6a2ad;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.wallet-balance {
+    margin-top: 7px;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+@keyframes walletMove {
+    0% {
+        opacity: 0;
+        transform: translate(-130vw, 70px) rotate(-15deg) scale(.7);
+    }
+    8% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    34% {
+        opacity: 0;
+        transform: translate(130vw, -80px) rotate(15deg) scale(.75);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(130vw, -80px) rotate(15deg) scale(.75);
+    }
+}
+
+/* Уведомление Telegram */
+
+.notification {
+    position: absolute;
+    top: 7%;
+    left: 50%;
+    width: min(360px, 90vw);
+    padding: 15px 17px;
+    border-radius: 19px;
+    background: rgba(35, 35, 42, .94);
+    border: 1px solid rgba(255,255,255,.13);
+    backdrop-filter: blur(25px);
+
+
+-webkit-backdrop-filter: blur(25px);
+    box-shadow: 0 15px 50px rgba(0,0,0,.5);
+    opacity: 0;
+    transform: translate(-50%, -150px);
+    animation: notificationMove 12s ease-in-out infinite;
+    z-index: 8;
+}
+
+.notification-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.telegram-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    background: #269bdc;
+    font-size: 18px;
+}
+
+.notification-info {
+    flex: 1;
+}
+
+.notification-name {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.notification-time {
+    color: #a5a5ad;
+    font-size: 11px;
+}
+
+.notification-message {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #f4f4f6;
+}
+
+@keyframes notificationMove {
+    0%, 34% {
+        opacity: 0;
+        transform: translate(-50%, -150px);
+    }
+    40% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    52% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    58% {
+        opacity: 0;
+        transform: translate(-50%, -100px);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -100px);
+    }
+}
+
+/* Надпись Люблю тебя */
+
+.love-text {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(35px, 8vw, 62px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: #fff0f7;
+    text-shadow:
+        0 0 15px rgba(255,120,180,.8),
+        0 0 45px rgba(255,60,145,.55),
+        0 0 90px rgba(255,40,130,.3);
+    opacity: 0;
+    transform: translate(-50%, 50px) scale(.5);
+    animation: loveFly 12s ease-in-out infinite;
+    z-index: 10;
+}
+
+.love-text::after {
+    content: "♥";
+    display: block;
+    margin-top: 12px;
+    font-size: 24px;
+    color: #ff6da9;
+    text-shadow: 0 0 20px #ff4f9b;
+}
+
+@keyframes loveFly {
+    0%, 58% {
+        opacity: 0;
+        transform: translate(-50%, 50px) scale(.5);
+        filter: blur(10px);
+    }
+    64% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1.12);
+        filter: blur(0);
+    }
+    68% {
+        transform: translate(-50%, 0) scale(1);
+    }
+    78% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+    84% {
+        opacity: 0;
+        transform: translate(-50%, -40px) scale(1.2);
+        filter: blur(8px);
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Смартфон */
+
+.phone {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 245px;
+    height: 490px;
+    padding: 8px;
+    border-radius: 39px;
+    background: linear-gradient(145deg, #777780, #19191e 30%, #44444b 70%, #111116);
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.8),
+        0 0 60px rgba(255,90,160,.12),
+        inset 0 0 4px rgba(255,255,255,.5);
+    opacity: 0;
+    transform: translate(-50%, 80px) scale(.65);
+    animation: phoneMove 12s ease-in-out infinite;
+    z-index: 12;
+}
+
+.phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 30%, #59617e 0%, transparent 40%),
+        linear-gradient(160deg, #202b48, #111521 65%, #251c2c);
+}
+
+/* Dynamic Island */
+
+.dynamic-island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 82px;
+    height: 24px;
+    border-radius: 20px;
+    background: #000;
+    z-index: 20;
+}
+
+/* Экран блокировки */
+
+.lock-screen {
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    padding-top: 65px;
+    animation: lockScreen 12s linear infinite;
+}
+
+.lock-date {
+    font-size: 13px;
+    color: rgba(255,255,255,.85);
+}
+
+.lock-time {
+    margin-top: 7px;
+    font-size: 57px;
+    font-weight: 300;
+    letter-spacing: -3px;
+}
+
+.lock-caption {
+    margin-top: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+}
+
+/* Шторка уведомлений */
+
+.notification-shade {
+    position: absolute;
+    inset: 0;
+    padding: 55px 13px 15px;
+    background: rgba(20,22,30,.55);
+    backdrop-filter:
+
+
+blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    opacity: 0;
+    transform: translateY(-105%);
+    animation: shadeOpen 12s ease-in-out infinite;
+    z-index: 8;
+}
+
+.shade-date {
+    font-size: 11px;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 5px;
+}
+
+.shade-title {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.ios-notification {
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(65,67,78,.83);
+    border: 1px solid rgba(255,255,255,.08);
+    text-align: left;
+}
+
+.ios-notification-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 8px;
+}
+
+.ios-notification strong {
+    font-size: 12px;
+}
+
+.ios-notification p {
+    margin-top: 4px;
+    font-size: 11px;
+    color: rgba(255,255,255,.8);
+}
+
+/* Элементы управления */
+
+.controls {
+    margin-top: 13px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.control-tile {
+    height: 72px;
+    padding: 9px;
+    border-radius: 15px;
+    background: rgba(70,73,85,.85);
+    text-align: left;
+}
+
+.control-icon {
+    font-size: 16px;
+}
+
+.control-label {
+    margin-top: 8px;
+    font-size: 9px;
+    color: rgba(255,255,255,.8);
+}
+
+.slider {
+    height: 7px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.3);
+    margin-top: 7px;
+    overflow: hidden;
+}
+
+.slider-fill {
+    height: 100%;
+    width: 90%;
+    border-radius: inherit;
+    background: white;
+}
+
+.brightness .slider-fill {
+    animation: brightnessDown 12s ease-in-out infinite;
+}
+
+.volume .slider-fill {
+    width: 25%;
+    animation: volumeUp 12s ease-in-out infinite;
+}
+
+@keyframes brightnessDown {
+    0%, 72% { width: 90%; }
+    82% { width: 30%; }
+    100% { width: 30%; }
+}
+
+@keyframes volumeUp {
+    0%, 72% { width: 25%; }
+    82% { width: 95%; }
+    100% { width: 95%; }
+}
+
+/* Затемнение экрана */
+
+.screen-dim {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    animation: dimScreen 12s ease-in-out infinite;
+    z-index: 15;
+}
+
+@keyframes dimScreen {
+    0%, 72% { opacity: 0; }
+    82% { opacity: .48; }
+    100% { opacity: .48; }
+}
+
+/* Появление и исчезновение телефона */
+
+@keyframes phoneMove {
+    0%, 70% {
+        opacity: 0;
+        transform: translate(-50%, 80px) scale(.65);
+        filter: blur(8px);
+    }
+    76% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+        filter: blur(0);
+    }
+    92% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50px) scale(.85);
+        filter: blur(8px);
+    }
+}
+
+@keyframes shadeOpen {
+    0%, 77% {
+        opacity: 0;
+        transform: translateY(-105%);
+    }
+    83% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    92% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-30%);
+    }
+}
+
+/* Адаптация */
+
+max-height: 650px {
+    .phone {
+        transform: translate(-50%, 80px) scale(.55);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <div class="glow"></div>
+
+    <div class="particles">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </div>
+
+    <!-- Кошелёк -->
+
+    <div class="wallet">
+        <div class="wallet-top">
+            <div class="wallet-name">WALET</div>
+            <div class="wallet-chip"></div>
+        </div>
+
+        <div class="wallet-label">TOTAL BALANCE</div>
+        <div class="wallet-balance">1937$</div>
+    </div>
+
+    <!-- Сообщение -->
+
+    <div class="notification">
+        <div class="notification-head">
+            <div class="telegram-icon">➤</div>
+            <div class="notification-info">
+                <div class="notification-name">Любимой❤️</div>
+                <div class="notification-time">Telegram · сейчас</div>
+            </div>
+            <div class="notification-time">сейчас</div>
+        </div>
+
+        <div class="notification-message">Мы
+
+
+расстаемся</div>
+    </div>
+
+    <!-- Признание -->
+
+    <div class="love-text">Люблю тебя</div>
+
+    <!-- Смартфон -->
+
+    <div class="phone">
+        <div class="phone-screen">
+
+            <div class="dynamic-island"></div>
+
+            <div class="lock-screen">
+                <div class="lock-date">Четверг, 26 ноября</div>
+                <div class="lock-time">20:26</div>
+                <div class="lock-caption">Экран блокировки</div>
+            </div>
+
+            <div class="notification-shade">
+                <div class="shade-date">Четверг, 26 ноября</div>
+                <div class="shade-title">Уведомления</div>
+
+                <div class="ios-notification">
+                    <div class="ios-notification-top">
+                        <span>MESSAGES</span>
+                        <span>сейчас</span>
+                    </div>
+                    <strong>Любимой❤️</strong>
+                    <p>Мы расстаемся</p>
+                </div>
+
+                <div class="controls">
+                    <div class="control-tile">
+                        <div class="control-icon">☀️</div>
+                        <div class="control-label">Яркость</div>
+                        <div class="slider brightness">
+                            <div class="slider-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="control-tile">
+                        <div class="control-icon">🔊</div>
+                        <div class="control-label">Громкость</div>
+                        <div class="slider volume">
+                            <div class="slider-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="screen-dim"></div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
